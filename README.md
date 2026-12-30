@@ -1,6 +1,8 @@
 # AI Wrapped
 
-An English-first, bilingual (English/Italian) web prototype exploring public traces of how people talk about artificial intelligence. It is a satirical slide story, not a universal census: the metrics have different units and coverage, and are never added together. Its meta slide describes the project's origin as human-directed and AI-assisted; that creator-provided context is separate from the public-data metrics.
+AI Wrapped v2 is an English-first, bilingual (English/Italian) web prototype exploring public traces of how people talk about artificial intelligence. Its immersive slide story uses directional transitions, animated highlights, and metric count-ups, with swipe support on touch screens and reduced-motion support that reveals every step without staging. Phones and short desktop viewports keep slide content scrollable. It is a satirical story, not a universal census: the metrics have different units and coverage, and are never added together. Its meta slide describes the project's origin as human-directed and AI-assisted; that creator-provided context is separate from the public-data metrics.
+
+Each slide reveals its story in timed stages (or all at once when reduced motion is enabled). Click or tap the story, or press the next arrow, to reveal the next part immediately; once everything is revealed, the next arrow advances. Slide dots and horizontal swipes jump directly between slides; the left arrow returns to the previous slide. The arrow keys work on desktop. Select **Sources & method** for data details.
 
 ## Run
 

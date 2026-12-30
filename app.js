@@ -13,7 +13,7 @@ const copy = {
   en: {
     home: "AI Wrapped, home",
     language: "Language",
-    "live-data": "PUBLIC <span>DATA</span>",
+    "live-data": "V2 · PUBLIC <span>DATA</span>",
     "sources-button": "Sources &amp; method <span aria-hidden=\"true\">↗</span>",
     progress: "Wrapped progress",
     story: "AI Wrapped story",
@@ -92,7 +92,8 @@ const copy = {
     navigation: "Wrapped navigation",
     previous: "Previous slide",
     next: "Next slide",
-    "keyboard-hint": "USE ← → TO EXPLORE",
+    "keyboard-hint": "CLICK / TAP OR → TO REVEAL · → AGAIN TO CONTINUE",
+    "reveal-next": "Reveal next part",
     "dialog-kicker": "THE FINE PRINT",
     "dialog-title": "Sources &amp; <em>method.</em>",
     "dialog-intro": "Every source measures something different. This prototype doesn’t add incompatible units or pass a sample off as all of humanity.",
@@ -136,7 +137,7 @@ const copy = {
   it: {
     home: "AI Wrapped, inizio",
     language: "Lingua",
-    "live-data": "DATI <span>PUBBLICI</span>",
+    "live-data": "V2 · DATI <span>PUBBLICI</span>",
     "sources-button": "Fonti &amp; metodo <span aria-hidden=\"true\">↗</span>",
     progress: "Avanzamento del Wrapped",
     story: "Storia di AI Wrapped",
@@ -215,7 +216,8 @@ const copy = {
     navigation: "Navigazione Wrapped",
     previous: "Slide precedente",
     next: "Slide successiva",
-    "keyboard-hint": "USA ← → PER ESPLORARE",
+    "keyboard-hint": "CLICCA / TOCCA O PREMI → PER SCOPRIRE · → DI NUOVO PER CONTINUARE",
+    "reveal-next": "Mostra la parte successiva",
     "dialog-kicker": "LE NOTE A MARGINE",
     "dialog-title": "Fonti &amp; <em>metodo.</em>",
     "dialog-intro": "Ogni fonte misura qualcosa di diverso. Questo prototipo non somma unità incompatibili né spaccia un campione per tutta l’umanità.",
@@ -275,11 +277,11 @@ function applyLanguage(nextLanguage) {
   language = nextLanguage;
   document.documentElement.lang = language;
   document.title = language === "en"
-    ? "AI Wrapped — Humanity’s group chat"
-    : "AI Wrapped — La chat di gruppo dell’umanità";
+    ? "AI Wrapped v2 — Humanity’s group chat"
+    : "AI Wrapped v2 — La chat di gruppo dell’umanità";
   document.querySelector('meta[name="description"]').content = language === "en"
-    ? "Humanity talked about AI. A lot. A satirical, source-backed look at the public traces we left behind."
-    : "L’umanità ha parlato di AI. Parecchio. Uno sguardo satirico e documentato alle tracce pubbliche che abbiamo lasciato.";
+    ? "AI Wrapped v2: humanity talked about AI. A lot. A satirical, source-backed story told through public data."
+    : "AI Wrapped v2: l’umanità ha parlato di AI. Parecchio. Una storia satirica e documentata attraverso dati pubblici.";
 
   document.querySelectorAll("[data-i18n]").forEach((element) => {
     element.innerHTML = translate(element.dataset.i18n);
@@ -314,6 +316,7 @@ function applyLanguage(nextLanguage) {
     dot.setAttribute("aria-label", translate("go-to-slide", { number: index + 1 }));
   });
   updateMetricFormats();
+  updateRevealControls();
 }
 
 function setLocalizedText(element, key, values = {}) {
@@ -326,6 +329,10 @@ const ngramStartYear = 1980;
 const ngramEndYear = 2022;
 const completedYear = new Date().getUTCFullYear() - 1;
 let activeSlide = 0;
+let slideExitTimer;
+let revealTimer;
+let revealState = { slideIndex: 0, steps: [], shown: 0 };
+const countAnimations = new WeakMap();
 
 slides.forEach((slide, index) => {
   const dot = document.createElement("button");
@@ -348,6 +355,34 @@ function formatCompact(value) {
     notation: "compact",
     maximumFractionDigits: 1
   }).format(value);
+}
+
+function animateMetric(element, value, formatter) {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    element.textContent = formatter(value);
+    return;
+  }
+  const previousAnimation = countAnimations.get(element);
+  if (previousAnimation) {
+    cancelAnimationFrame(previousAnimation);
+  }
+  const startedAt = performance.now();
+  const duration = 1050;
+  const update = (now) => {
+    const progress = Math.min(1, (now - startedAt) / duration);
+    const eased = 1 - ((1 - progress) ** 4);
+    const currentValue = Number.isInteger(value)
+      ? Math.floor(value * eased)
+      : value * eased;
+    element.textContent = formatter(currentValue);
+    if (progress < 1) {
+      countAnimations.set(element, requestAnimationFrame(update));
+    } else {
+      countAnimations.delete(element);
+      element.textContent = formatter(value);
+    }
+  };
+  countAnimations.set(element, requestAnimationFrame(update));
 }
 
 function updateMetricFormats() {
@@ -464,13 +499,13 @@ function drawNgramChart(values) {
   chart.innerHTML = `
     <defs>
       <linearGradient id="chart-fill" x1="0" x2="0" y1="0" y2="1">
-        <stop offset="0%" stop-color="#c7f36b" stop-opacity=".25"></stop>
-        <stop offset="100%" stop-color="#c7f36b" stop-opacity="0"></stop>
+        <stop offset="0%" stop-color="#57dcff" stop-opacity=".25"></stop>
+        <stop offset="100%" stop-color="#57dcff" stop-opacity="0"></stop>
       </linearGradient>
     </defs>
     <path class="chart-area" d="${areaPath}"></path>
     <path class="chart-line" d="${linePath}"></path>
-    <circle cx="${points.at(-1).x}" cy="${points.at(-1).y}" r="5" fill="#c7f36b"></circle>`;
+    <circle cx="${points.at(-1).x}" cy="${points.at(-1).y}" r="5" fill="#57dcff"></circle>`;
 }
 
 async function loadNgram() {
@@ -622,6 +657,10 @@ async function loadWikiViews() {
   updateMetricFormats();
   const labels = document.createElement("div");
   labels.className = "wiki-bars-label";
+  labels.dataset.revealStep = "2";
+  if (chart.classList.contains("is-revealed")) {
+    labels.classList.add("is-revealed");
+  }
   const firstYear = document.createElement("span");
   firstYear.textContent = months[0][0].slice(0, 4);
   const lastYear = document.createElement("span");
@@ -711,13 +750,37 @@ function getErrorTranslation(error) {
 }
 
 function showSlide(index) {
-  activeSlide = Math.max(0, Math.min(index, slides.length - 1));
-  slides.forEach((slide, slideIndex) => {
-    const isActive = slideIndex === activeSlide;
-    slide.hidden = !isActive;
-    slide.classList.toggle("is-active", isActive);
-    slide.setAttribute("aria-hidden", String(!isActive));
-  });
+  const nextSlide = Math.max(0, Math.min(index, slides.length - 1));
+  if (slideExitTimer) {
+    clearTimeout(slideExitTimer);
+    slides.forEach((slide) => {
+      if (slide.classList.contains("is-exiting")) {
+        slide.classList.remove("is-exiting", "direction-forward", "direction-backward");
+        slide.hidden = true;
+      }
+    });
+  }
+  if (nextSlide !== activeSlide) {
+    const current = slides[activeSlide];
+    const next = slides[nextSlide];
+    const direction = nextSlide > activeSlide ? "forward" : "backward";
+    current.classList.remove("is-active", "direction-forward", "direction-backward");
+    current.classList.add("is-exiting", `direction-${direction}`);
+    current.setAttribute("aria-hidden", "true");
+    current.inert = true;
+    next.hidden = false;
+    next.classList.remove("direction-forward", "direction-backward");
+    next.classList.add("is-active", `direction-${direction}`);
+    next.setAttribute("aria-hidden", "false");
+    next.inert = false;
+    activeSlide = nextSlide;
+    slideExitTimer = setTimeout(() => {
+      current.classList.remove("is-exiting", "direction-forward", "direction-backward");
+      current.hidden = true;
+    }, 460);
+    startSlideReveal(nextSlide);
+    animateSlideMetrics(nextSlide);
+  }
   dots.forEach((dot, dotIndex) => {
     dot.classList.toggle("is-active", dotIndex === activeSlide);
     if (dotIndex === activeSlide) {
@@ -727,10 +790,119 @@ function showSlide(index) {
     }
   });
   previousButton.disabled = activeSlide === 0;
-  nextButton.disabled = activeSlide === slides.length - 1;
   progressFill.style.width = `${((activeSlide + 1) / slides.length) * 100}%`;
   progressFill.parentElement.setAttribute("aria-valuenow", String(activeSlide + 1));
+  updateRevealControls();
 }
+
+function startSlideReveal(index) {
+  clearTimeout(revealTimer);
+  const slide = slides[index];
+  const stages = Array.from(new Set(
+    Array.from(slide.querySelectorAll("[data-reveal-step]"))
+      .map((element) => Number(element.dataset.revealStep))
+  )).sort((left, right) => left - right);
+  slide.dataset.revealRunning = "true";
+  slide.querySelectorAll("[data-reveal-step]").forEach((element) => {
+    element.classList.remove("is-revealed");
+  });
+  revealState = { slideIndex: index, steps: stages, shown: 0 };
+
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    slide.querySelectorAll("[data-reveal-step]").forEach((element) => {
+      element.classList.add("is-revealed");
+    });
+    revealState.shown = stages.length;
+    updateRevealControls();
+    return;
+  }
+
+  revealNextStage();
+}
+
+function revealNextStage() {
+  if (revealState.slideIndex !== activeSlide || revealState.shown >= revealState.steps.length) {
+    updateRevealControls();
+    return;
+  }
+  const slide = slides[activeSlide];
+  const step = revealState.steps[revealState.shown];
+  slide.querySelectorAll(`[data-reveal-step="${step}"]`).forEach((element) => {
+    element.classList.add("is-revealed");
+  });
+  revealState.shown += 1;
+  updateRevealControls();
+  if (
+    revealState.shown < revealState.steps.length
+    && !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  ) {
+    revealTimer = setTimeout(revealNextStage, 820);
+  }
+}
+
+function updateRevealControls() {
+  const pending = revealState.slideIndex === activeSlide
+    && revealState.shown < revealState.steps.length;
+  document.querySelector("#story").dataset.revealPending = String(pending);
+  nextButton.setAttribute("aria-label", translate(pending ? "reveal-next" : "next"));
+  nextButton.disabled = activeSlide === slides.length - 1 && !pending;
+  dots.forEach((dot, index) => {
+    if (index === activeSlide && revealState.slideIndex === activeSlide) {
+      const progress = revealState.steps.length
+        ? (revealState.shown / revealState.steps.length) * 100
+        : 100;
+      dot.style.background = `linear-gradient(to right, var(--lime) ${progress}%, #ffffff45 ${progress}%)`;
+    } else {
+      dot.style.removeProperty("background");
+    }
+  });
+}
+
+function advanceStory() {
+  if (revealState.slideIndex === activeSlide && revealState.shown < revealState.steps.length) {
+    clearTimeout(revealTimer);
+    revealNextStage();
+  } else {
+    showSlide(activeSlide + 1);
+  }
+}
+
+function animateSlideMetrics(index) {
+  const metrics = {
+    1: [["#openalex-count", metricValues.papers, formatNumber]],
+    2: [["#ngram-latest", metricValues.books, (value) =>
+      value.toLocaleString(language, { maximumFractionDigits: 1 })]],
+    3: [["#wiki-count", metricValues.views, formatNumber]],
+    6: [
+      ["#final-papers", metricValues.papers, formatCompact],
+      ["#final-books", metricValues.books, (value) =>
+        value.toLocaleString(language, { maximumFractionDigits: 1 })],
+      ["#final-views", metricValues.views, formatCompact]
+    ]
+  };
+  (metrics[index] || []).forEach(([selector, value, formatter]) => {
+    if (value !== undefined) {
+      animateMetric(document.querySelector(selector), value, formatter);
+    }
+  });
+}
+
+document.querySelector("#story").addEventListener("click", (event) => {
+  if (suppressStoryClick) {
+    clearTimeout(suppressStoryClickTimer);
+    suppressStoryClick = false;
+    return;
+  }
+  if (
+    event.target.closest("a, button")
+    || revealState.slideIndex !== activeSlide
+    || revealState.shown >= revealState.steps.length
+  ) {
+    return;
+  }
+  clearTimeout(revealTimer);
+  revealNextStage();
+});
 
 document.querySelector("#start-button").addEventListener("click", () => showSlide(1));
 document.querySelector("#replay-button").addEventListener("click", () => showSlide(0));
@@ -739,29 +911,64 @@ document.querySelector(".wordmark").addEventListener("click", (event) => {
   showSlide(0);
 });
 previousButton.addEventListener("click", () => showSlide(activeSlide - 1));
-nextButton.addEventListener("click", () => showSlide(activeSlide + 1));
+nextButton.addEventListener("click", advanceStory);
 document.querySelector("#sources-open").addEventListener("click", () => sourcesDialog.showModal());
 document.querySelector("#sources-close").addEventListener("click", () => sourcesDialog.close());
 languageButtons.en.addEventListener("click", () => applyLanguage("en"));
 languageButtons.it.addEventListener("click", () => applyLanguage("it"));
 
 document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && sourcesDialog.open) {
+    sourcesDialog.close();
+    return;
+  }
   if (sourcesDialog.open || event.altKey || event.ctrlKey || event.metaKey) {
     return;
   }
   if (event.key === "ArrowRight") {
     event.preventDefault();
-    showSlide(activeSlide + 1);
+    advanceStory();
   } else if (event.key === "ArrowLeft") {
     event.preventDefault();
     showSlide(activeSlide - 1);
-  } else if (event.key === "Escape") {
-    sourcesDialog.close();
   }
+});
+
+let touchStart;
+let suppressStoryClick = false;
+let suppressStoryClickTimer;
+document.querySelector("#story").addEventListener("pointerdown", (event) => {
+  if (
+    event.pointerType === "touch"
+    && event.target instanceof Element
+    && !event.target.closest("a, button")
+  ) {
+    touchStart = { x: event.clientX, y: event.clientY };
+  }
+});
+document.querySelector("#story").addEventListener("pointerup", (event) => {
+  if (!touchStart || event.pointerType !== "touch") {
+    return;
+  }
+  const deltaX = event.clientX - touchStart.x;
+  const deltaY = event.clientY - touchStart.y;
+  touchStart = undefined;
+  if (Math.abs(deltaX) > 65 && Math.abs(deltaX) > Math.abs(deltaY) * 1.25) {
+    suppressStoryClick = true;
+    clearTimeout(suppressStoryClickTimer);
+    suppressStoryClickTimer = setTimeout(() => {
+      suppressStoryClick = false;
+    }, 500);
+    showSlide(activeSlide + (deltaX < 0 ? 1 : -1));
+  }
+});
+document.querySelector("#story").addEventListener("pointercancel", () => {
+  touchStart = undefined;
 });
 
 applyLanguage("en");
 showSlide(0);
+startSlideReveal(0);
 Promise.all([
   loadMetric(loadOpenAlex, "#openalex-status", "#openalex-count", "OpenAlex"),
   loadMetric(loadNgram, "#ngram-status", "#ngram-latest", "Google Books Ngram"),

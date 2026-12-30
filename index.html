@@ -3,9 +3,9 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#11100f">
-    <meta name="description" content="Humanity talked about AI. A lot. A satirical, source-backed look at the public traces we left behind.">
-    <title>AI Wrapped — Humanity's group chat</title>
+    <meta name="theme-color" content="#050b18">
+    <meta name="description" content="AI Wrapped v2: humanity talked about AI. A lot. A satirical, source-backed story told through public data.">
+    <title>AI Wrapped v2 — Humanity's group chat</title>
     <link rel="stylesheet" href="styles.css">
     <script src="app.js" defer></script>
   </head>
@@ -27,44 +27,44 @@
 
       <div class="story" id="story" aria-live="polite" aria-label="AI Wrapped story" data-i18n-aria="story">
         <section class="slide slide-intro is-active" data-slide="0" aria-labelledby="intro-title">
-          <div class="intro-orbit" aria-hidden="true"><span>AI</span><i></i><b></b></div>
-          <div class="eyebrow"><span class="eyebrow-dot"></span> <span data-i18n="intro-eyebrow">THREE SOURCES. THREE DIFFERENT COUNTERS. NO UNIVERSAL LEADERBOARD.</span></div>
-          <h1 id="intro-title" data-i18n="intro-title">Your Wrapped?<br><em>No. Ours.</em></h1>
-          <p class="lede" data-i18n="intro-lede">For once, you’re not the main character. Humanity is — and it really wants to talk about AI.</p>
-          <button class="start-button" id="start-button" type="button" data-i18n="start-button">Show me what we said <span aria-hidden="true">→</span></button>
-          <p class="microcopy" data-i18n="intro-microcopy">Public data. Incompatible counters. No universal leaderboard.</p>
-          <div class="intro-sticker" aria-hidden="true" data-i18n="intro-sticker">PLOT TWIST:<br>WE’RE<br>THE CASE STUDY</div>
+          <div class="intro-orbit" data-reveal-step="0" aria-hidden="true"><span>AI</span><i></i><b></b></div>
+          <div class="eyebrow" data-reveal-step="0"><span class="eyebrow-dot"></span> <span data-i18n="intro-eyebrow">THREE SOURCES. THREE DIFFERENT COUNTERS. NO UNIVERSAL LEADERBOARD.</span></div>
+          <h1 id="intro-title" data-reveal-step="1" data-i18n="intro-title">Your Wrapped?<br><em>No. Ours.</em></h1>
+          <p class="lede" data-reveal-step="1" data-i18n="intro-lede">For once, you’re not the main character. Humanity is — and it really wants to talk about AI.</p>
+          <button class="start-button" id="start-button" data-reveal-step="2" type="button" data-i18n="start-button">Show me what we said <span aria-hidden="true">→</span></button>
+          <p class="microcopy" data-reveal-step="2" data-i18n="intro-microcopy">Public data. Incompatible counters. No universal leaderboard.</p>
+          <div class="intro-sticker" data-reveal-step="2" aria-hidden="true" data-i18n="intro-sticker">PLOT TWIST:<br>WE’RE<br>THE CASE STUDY</div>
         </section>
 
         <section class="slide slide-research" data-slide="1" aria-labelledby="research-title" hidden>
-          <div class="slide-kicker" data-i18n="research-kicker">01 / THE RESEARCH PAPERS</div>
+          <div class="slide-kicker" data-reveal-step="0" data-i18n="research-kicker">01 / THE RESEARCH PAPERS</div>
           <div class="split-layout">
-            <div class="story-copy">
+            <div class="story-copy" data-reveal-step="0">
               <p class="pretitle" data-i18n="research-pretitle">Apparently, “publish” was the group activity.</p>
               <h2 id="research-title" data-i18n="research-title">In <span data-year></span>, AI was already <em>in the papers.</em></h2>
               <p class="body-copy" data-i18n="research-copy">Works returned by OpenAlex’s broad “artificial intelligence” search across titles (including alternate titles), abstracts, available full text, and keywords. Some matches can come from keywords; this is not an exact-phrase search or a count of “AI” mentions.</p>
               <a class="source-link" href="https://help.openalex.org/api/searching/" target="_blank" rel="noreferrer" data-i18n="research-source">Search method: OpenAlex <span aria-hidden="true">↗</span></a>
             </div>
-            <div class="stat-card stat-card-lime">
+            <div class="stat-card stat-card-lime" data-reveal-step="1">
               <div class="card-label"><span class="live-dot"></span> <span data-i18n="papers-label">INDEXED WORKS ·</span> <span data-year></span></div>
               <div class="big-stat" id="openalex-count" aria-live="polite">…</div>
               <div class="stat-caption" data-i18n="papers-caption">Research works. Not word mentions.</div>
               <div class="stat-note" id="openalex-status" role="status" data-i18n="loading-openalex">Asking the public catalogue nicely…</div>
             </div>
           </div>
-          <div class="footnote" data-i18n="research-footnote">The catalogue grows and the search includes text and keywords: this count can change and is not a census of every publication.</div>
+          <div class="footnote" data-reveal-step="2" data-i18n="research-footnote">The catalogue grows and the search includes text and keywords: this count can change and is not a census of every publication.</div>
         </section>
 
         <section class="slide slide-books" data-slide="2" aria-labelledby="books-title" hidden>
-          <div class="slide-kicker" data-i18n="books-kicker">02 / THE BOOKS WE PRINTED</div>
+          <div class="slide-kicker" data-reveal-step="0" data-i18n="books-kicker">02 / THE BOOKS WE PRINTED</div>
           <div class="books-layout">
-            <div class="story-copy">
+            <div class="story-copy" data-reveal-step="0">
               <p class="pretitle" data-i18n="books-pretitle">The acronym got its own paperback era.</p>
               <h2 id="books-title" data-i18n="books-title">In books, “AI” found <em>its voice. Repeatedly.</em></h2>
               <p class="body-copy" data-i18n="books-copy">Google Books Ngram measures the share of “AI” in its English corpus (<code>en</code>): a normalized frequency, not the number of books or every time someone said it. GitHub Pages snapshots the series when the site is published; it ends in 2022 and Google may revise past values.</p>
               <a class="source-link" href="https://books.google.com/ngrams/info" target="_blank" rel="noreferrer" data-i18n="books-source">Source &amp; method: Google Books Ngram <span aria-hidden="true">↗</span></a>
             </div>
-            <div class="chart-card">
+            <div class="chart-card" data-reveal-step="1">
               <div class="chart-heading">
                 <div>
                   <div class="card-label" data-i18n="books-chart-label">“AI” IN ENGLISH-LANGUAGE BOOKS</div>
@@ -78,37 +78,37 @@
               <p class="stat-note" id="ngram-status" role="status"></p>
             </div>
           </div>
-          <div class="footnote" data-i18n="books-footnote">Ngram reports relative frequencies in its digitized corpus. “AI” is case-sensitive; abbreviations and unrelated uses can affect the result.</div>
+          <div class="footnote" data-reveal-step="2" data-i18n="books-footnote">Ngram reports relative frequencies in its digitized corpus. “AI” is case-sensitive; abbreviations and unrelated uses can affect the result.</div>
         </section>
 
         <section class="slide slide-wiki" data-slide="3" aria-labelledby="wiki-title" hidden>
-          <div class="slide-kicker" data-i18n="wiki-kicker">03 / THE ENCYCLOPEDIA WE OPENED</div>
+          <div class="slide-kicker" data-reveal-step="0" data-i18n="wiki-kicker">03 / THE ENCYCLOPEDIA WE OPENED</div>
           <div class="wiki-layout">
-            <div class="wiki-number-wrap">
+            <div class="wiki-number-wrap" data-reveal-step="0">
               <div class="wiki-stamp" aria-hidden="true" data-i18n="wiki-stamp">CLICK<br>CLICK<br>CLICK</div>
               <div class="card-label"><span class="live-dot"></span> <span data-i18n="wiki-label">LAST 365 DAYS · WIKIPEDIA EN</span></div>
               <div class="wiki-stat" id="wiki-count">…</div>
               <div class="stat-caption" data-i18n="wiki-caption">views of the “Artificial intelligence” page</div>
               <div class="stat-note" id="wiki-status" role="status" data-i18n="loading-wiki">Counting public visits…</div>
             </div>
-            <div class="story-copy">
+            <div class="story-copy" data-reveal-step="1">
               <p class="pretitle" data-i18n="wiki-pretitle">A search is curiosity. Not a mention. Not even close.</p>
               <h2 id="wiki-title" data-i18n="wiki-title">We didn’t just talk about it. <em>We opened the tab.</em></h2>
               <p class="body-copy" data-i18n="wiki-copy">This counts visits to Wikipedia’s English page. It does not count how often “AI” appears in text: an attention thermometer, not a word counter.</p>
               <a class="source-link" href="https://doc.wikimedia.org/generated-data-platform/aqs/analytics-api/reference/page-views.html" target="_blank" rel="noreferrer" data-i18n="wiki-source">Source: Wikimedia Pageviews API <span aria-hidden="true">↗</span></a>
             </div>
           </div>
-          <div class="wiki-bars" id="wiki-chart" role="img" aria-label="Monthly Wikipedia page views" data-i18n-aria="wiki-chart-alt"></div>
-          <div class="footnote" data-i18n="wiki-footnote">Daily user views across platforms. The 365-day period ends on the previous UTC date; bot and crawler traffic is excluded by the API’s user-agent filter. The chart may include partial months.</div>
+          <div class="wiki-bars" data-reveal-step="2" id="wiki-chart" role="img" aria-label="Monthly Wikipedia page views" data-i18n-aria="wiki-chart-alt"></div>
+          <div class="footnote" data-reveal-step="3" data-i18n="wiki-footnote">Daily user views across platforms. The 365-day period ends on the previous UTC date; bot and crawler traffic is excluded by the API’s user-agent filter. The chart may include partial months.</div>
         </section>
 
         <section class="slide slide-next" data-slide="4" aria-labelledby="next-title" hidden>
-          <div class="slide-kicker" data-i18n="next-kicker">04 / THE PLAYLIST ISN’T COMPLETE</div>
-          <div class="next-heading">
+          <div class="slide-kicker" data-reveal-step="0" data-i18n="next-kicker">04 / THE PLAYLIST ISN’T COMPLETE</div>
+          <div class="next-heading" data-reveal-step="0">
             <p class="pretitle" data-i18n="next-pretitle">The question is global. The datasets, regrettably, have borders.</p>
             <h2 id="next-title" data-i18n="next-title">What’s missing <em>is part of the story.</em></h2>
           </div>
-          <div class="source-grid">
+          <div class="source-grid" data-reveal-step="1">
             <article class="source-tile source-institution">
               <span class="tile-number">A</span>
               <p class="tile-category" data-i18n="institutions-category">INSTITUTIONS</p>
@@ -134,18 +134,18 @@
               <span class="tile-status" data-i18n="culture-status">NO VERIFIED GLOBAL TOTAL</span>
             </article>
           </div>
-          <p class="integrity-note" data-i18n="integrity-note">Three honest measures beat one impossible number. Even if the impossible one fits better on a slide.</p>
+          <p class="integrity-note" data-reveal-step="2" data-i18n="integrity-note">Three honest measures beat one impossible number. Even if the impossible one fits better on a slide.</p>
         </section>
 
         <section class="slide slide-origin" data-slide="5" aria-labelledby="origin-title" hidden>
-          <div class="slide-kicker" data-i18n="origin-kicker">05 / THE MOST META DATA POINT</div>
+          <div class="slide-kicker" data-reveal-step="0" data-i18n="origin-kicker">05 / THE MOST META DATA POINT</div>
           <div class="origin-layout">
-            <div class="origin-copy">
+            <div class="origin-copy" data-reveal-step="0">
               <p class="pretitle" data-i18n="origin-pretitle">A human set the brief. An AI helped build the story.</p>
               <h2 id="origin-title" data-i18n="origin-title">The project’s stated origin is <em>human-directed, AI-assisted.</em></h2>
               <p class="body-copy" data-i18n="origin-copy">The project describes a human setting the brief and reviewing the result, with AI assistance for drafts and implementation. This is project context, not a fact established by the public metrics.</p>
             </div>
-            <div class="prompt-loop" aria-label="Human prompt, AI response, human review" data-i18n-aria="origin-loop">
+            <div class="prompt-loop" data-reveal-step="1" aria-label="Human prompt, AI response, human review" data-i18n-aria="origin-loop">
               <div><span class="loop-label" data-i18n="human-label">HUMAN</span><strong data-i18n="human-prompt">Prompts &amp; direction</strong></div>
               <span class="loop-arrow" aria-hidden="true">↓</span>
               <div><span class="loop-label" data-i18n="ai-label">AI</span><strong data-i18n="ai-response">Drafts &amp; implementation</strong></div>
@@ -153,22 +153,22 @@
               <div><span class="loop-label" data-i18n="human-label">HUMAN</span><strong data-i18n="human-review">Review &amp; fact-checking</strong></div>
             </div>
           </div>
-          <p class="origin-note" data-i18n="origin-note">A collaboration, not an autobiography. And absolutely not proof that the AI asked for this.</p>
+          <p class="origin-note" data-reveal-step="2" data-i18n="origin-note">A collaboration, not an autobiography. And absolutely not proof that the AI asked for this.</p>
         </section>
 
         <section class="slide slide-finale" data-slide="6" aria-labelledby="final-title" hidden>
           <div class="final-glow" aria-hidden="true"></div>
-          <div class="slide-kicker" data-i18n="final-kicker">HUMANITY’S VERDICT</div>
-          <p class="final-label" data-i18n="final-label">NOT A WRAPPED ABOUT A TECHNOLOGY.</p>
-          <h2 id="final-title" data-i18n="final-title">A Wrapped about <em>how much we love talking about it.</em></h2>
-          <p class="final-copy" data-i18n="final-copy">Papers count works. Books count relative frequency. Wikipedia counts visits. No single measure captures every way people talk about AI — but we’ve left traces everywhere we looked.</p>
-          <div class="final-stats">
+          <div class="slide-kicker" data-reveal-step="0" data-i18n="final-kicker">HUMANITY’S VERDICT</div>
+          <p class="final-label" data-reveal-step="0" data-i18n="final-label">NOT A WRAPPED ABOUT A TECHNOLOGY.</p>
+          <h2 id="final-title" data-reveal-step="1" data-i18n="final-title">A Wrapped about <em>how much we love talking about it.</em></h2>
+          <p class="final-copy" data-reveal-step="1" data-i18n="final-copy">Papers count works. Books count relative frequency. Wikipedia counts visits. No single measure captures every way people talk about AI — but we’ve left traces everywhere we looked.</p>
+          <div class="final-stats" data-reveal-step="2">
             <div><strong id="final-papers">—</strong><span data-i18n="final-papers">indexed works</span></div>
             <div><strong id="final-books">—</strong><span data-i18n="final-books">occurrences per million</span></div>
             <div><strong id="final-views">—</strong><span data-i18n="final-views">page views</span></div>
           </div>
-          <button class="start-button" id="replay-button" type="button" data-i18n="replay-button">Run it back <span aria-hidden="true">↺</span></button>
-          <p class="microcopy" data-i18n="final-microcopy">AI Wrapped — a prototype for transparency, not omniscience.</p>
+          <button class="start-button" id="replay-button" data-reveal-step="3" type="button" data-i18n="replay-button">Run it back <span aria-hidden="true">↺</span></button>
+          <p class="microcopy" data-reveal-step="3" data-i18n="final-microcopy">AI Wrapped — a prototype for transparency, not omniscience.</p>
         </section>
       </div>
 
