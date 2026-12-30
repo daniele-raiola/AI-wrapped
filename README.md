@@ -14,7 +14,7 @@ Open <http://localhost:8000>. No dependencies or API keys are needed. The server
 
 ## Deploy to GitHub Pages
 
-The workflow in `.github/workflows/deploy-pages.yml` builds and deploys the site when `main` or `master` changes, or when run manually. In the repository settings, set **Pages → Build and deployment → Source** to **GitHub Actions**.
+The workflow in `.github/workflows/deploy-pages.yml` builds and deploys the site when `main` or `master` changes, or when run manually. Before its first run, an owner or administrator must enable Pages in the repository settings and set **Pages → Build and deployment → Source** to **GitHub Actions**. The workflow's default `GITHUB_TOKEN` cannot enable Pages on its own; once Pages is configured, rerun the workflow or push a new commit.
 
 The build creates a static Ngram data file because GitHub Pages cannot run the local Python proxy. Its retrieval date is shown in the app; it is refreshed on each deployment. OpenAlex and Wikimedia are still queried live in the browser. If Google Books is unavailable during a build, the rest of the site still deploys and the Ngram metric explains that it could not be loaded.
 
